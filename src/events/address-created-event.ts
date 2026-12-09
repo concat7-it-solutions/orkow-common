@@ -18,6 +18,6 @@ export interface AddressCreatedEvent {
     areaCode?: string
     country?: string
     zipCode?: string
-    profileId?: string
+    customerId?: string
   }
 }
