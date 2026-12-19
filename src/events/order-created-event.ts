@@ -11,5 +11,6 @@ export interface OrderCreatedEvent {
     total: number
     paymentStatus?: string
     status?: string
+    customerId: string
   }
 }
