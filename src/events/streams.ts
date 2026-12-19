@@ -14,5 +14,6 @@ export enum Streams {
   ExpirationsStream = `EVENTS_${Subjects.ExpirationsSrv}`,
   ShippingsStream = `EVENTS_${Subjects.ShippingsSrv}`,
   ReviewsStream = `EVENTS_${Subjects.ReviewsSrv}`,
+  AnalyticsStream = `EVENTS_${Subjects.AnalyticsSrv}`,
   NotificationsStream = `EVENTS_${Subjects.NotificationsSrv}`,
 }

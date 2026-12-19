@@ -81,6 +81,9 @@ export enum Subjects {
   // Review
   ReviewsSrv = 'reviews',
 
+  // Analytic
+  AnalyticsSrv = 'analytics',
+
   // Notification
   NotificationsSrv = 'notifications',
   NotificationCreated = 'notification.created',
