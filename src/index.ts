@@ -4,6 +4,7 @@ export * from './utils/getUserId'
 export * from './utils/getUserType'
 export * from './utils/hashPassword'
 export * from './utils/orderUid'
+export * from './utils/otp'
 
 export * from './errors/custom-error'
 export * from './errors/bad-request-error'

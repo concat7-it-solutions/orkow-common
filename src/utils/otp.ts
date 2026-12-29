@@ -1,0 +1,18 @@
+import { createHmac, randomInt, timingSafeEqual } from 'node:crypto'
+
+export const OTP_EXPIRY_MINUTES = 5
+export const MAX_OTP_ATTEMPTS = 5
+
+export const generateOTP = () => randomInt(100000, 1000000).toString()
+
+export const hashOTP = (orderId: string, code: string) =>
+  createHmac('sha256', process.env.ORDER_VERIFICATION_SECRET!)
+    .update(`${orderId}:${code}`)
+    .digest('hex')
+
+export const compareOTP = (storedHash: string, inputHash: string) => {
+  const stored = Buffer.from(storedHash, 'hex')
+  const input = Buffer.from(inputHash, 'hex')
+
+  return stored.length === input.length && timingSafeEqual(stored, input)
+}
