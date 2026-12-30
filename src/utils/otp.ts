@@ -4,6 +4,7 @@ export const MAX_OTP_ATTEMPTS = 5
 export const MAX_OTP_REQUESTS = 5
 export const OTP_EXPIRY_MINUTES = 5
 export const OTP_REQUEST_WINDOW_MINUTES = 60
+export const OTP_RESEND_COOLDOWN_SECONDS = 60
 
 export const generateOTP = () => randomInt(100000, 1000000).toString()
 
