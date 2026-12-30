@@ -7,7 +7,7 @@ export const OTP_REQUEST_WINDOW_MINUTES = 60
 
 export const generateOTP = () => randomInt(100000, 1000000).toString()
 
-export const hashOTP = (orderId: string, code: string) =>
+export const hashVerificationOTP = (orderId: string, code: string) =>
   createHmac('sha256', process.env.ORDER_VERIFICATION_SECRET!)
     .update(`${orderId}:${code}`)
     .digest('hex')
@@ -18,3 +18,8 @@ export const compareOTP = (storedHash: string, inputHash: string) => {
 
   return stored.length === input.length && timingSafeEqual(stored, input)
 }
+
+export const hashOTP = (mobileNumber: string, otp: string): string =>
+  createHmac('sha256', process.env.OTP_SECRET!)
+    .update(`${mobileNumber}:${otp}`)
+    .digest('hex')
