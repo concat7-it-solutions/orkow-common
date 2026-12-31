@@ -3,10 +3,6 @@ import { timingSafeEqual } from 'node:crypto'
 
 const SUBGRAPH_ACCESS_TOKEN = process.env.SUBGRAPH_ACCESS_TOKEN!
 
-if (!SUBGRAPH_ACCESS_TOKEN) {
-  throw new Error('SUBGRAPH_ACCESS_TOKEN is not configured!')
-}
-
 export function verifySubgraphAccess(
   req: Request,
   res: Response,
