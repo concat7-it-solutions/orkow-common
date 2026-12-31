@@ -81,6 +81,9 @@ export * from './events/shipping-deleted-event'
 // Notification Events
 export * from './events/notification-created-event'
 
+// Middlewares
+export * from './middlewares/verifySubgraphAccess'
+
 export const log = (str: any) => {
   console.log('logger: ' + str)
 }
