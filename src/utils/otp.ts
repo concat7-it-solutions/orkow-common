@@ -24,18 +24,3 @@ export const hashOTP = (mobileNumber: string, otp: string): string =>
   createHmac('sha256', process.env.OTP_SECRET!)
     .update(`${mobileNumber}:${otp}`)
     .digest('hex')
-
-// export const verifyOTP = (
-//   mobileNumber: string,
-//   otp: string,
-//   storedHash: string
-// ): boolean => {
-//   const submittedHash = Buffer.from(hashOTP(mobileNumber, otp), 'hex')
-
-//   const originalHash = Buffer.from(storedHash, 'hex')
-
-//   return (
-//     submittedHash.length === originalHash.length &&
-//     timingSafeEqual(submittedHash, originalHash)
-//   )
-// }
